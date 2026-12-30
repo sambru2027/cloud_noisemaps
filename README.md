@@ -6,7 +6,7 @@ A conservative 3D **voxel occupancy grid** (`Texture3D`, point-filtered, repeati
 
 Lighting runs a 6-step sun transmittance march (base noise only) combined with dual-lobe Henyey–Greenstein phase, powder darkening, analytic multiple-scattering octaves, height-graded ambient light, and distance haze, integrated front-to-back with premultiplied alpha. Main wind advects coverage while a secondary 3D shape wind and faster detail wind morph cloud billows in place at zero extra texture fetches.
 
-
+### What the noises do:
 Coverage (cumulus_coverage.res, 2D) → Where clouds exist and where sky gaps are. A bright pixel means "cloud allowed here", a black (0) pixel means "no cloud, pure blue sky". Changing coverage_amount scales this to go from scattered clouds to overcast.
 
 Base noise (cumulus_base_noise.res, 3D) → The main 3D shape of each cloud. It sculpts puffs inside the areas allowed by coverage. It is also the only noise used to compute shadows inside clouds (cheaper to sample on light rays).
